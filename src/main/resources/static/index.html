@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard de Aplicaciones Agrícolas</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<!-- Estilos propios -->
+<link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ============================================================= -->
+<!-- NAVBAR SUPERIOR -->
+<!-- ============================================================= -->
+<nav class="navbar navbar-expand-lg top-navbar sticky-top">
+    <div class="container-fluid">
+        <button class="btn btn-sm btn-outline-light me-2 d-lg-none" id="btnToggleSidebar">
+            <i class="bi bi-list"></i>
+        </button>
+        <span class="navbar-brand fw-semibold">
+            <i class="bi bi-flower1 me-2"></i>Dashboard de Aplicaciones Agrícolas
+        </span>
+
+        <div class="ms-auto d-flex align-items-center gap-2 flex-grow-1 flex-lg-grow-0" style="max-width: 480px;">
+            <div class="input-group">
+                <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                <input type="text" id="buscadorGlobal" class="form-control"
+                       placeholder="Buscar por producto, lote, OT o fundo...">
+            </div>
+            <button class="btn btn-light position-relative" data-bs-toggle="tooltip" title="Notificaciones">
+                <i class="bi bi-bell"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div class="d-flex">
+
+    <!-- ============================================================= -->
+    <!-- SIDEBAR LATERAL -->
+    <!-- ============================================================= -->
+    <aside class="sidebar" id="sidebar">
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a href="#" class="nav-link active" data-seccion="seccion-dashboard">
+                    <i class="bi bi-speedometer2"></i> <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-seccion="seccion-aplicaciones">
+                    <i class="bi bi-clipboard-data"></i> <span>Aplicaciones</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-seccion="seccion-productos">
+                    <i class="bi bi-box-seam"></i> <span>Productos</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-seccion="seccion-reportes">
+                    <i class="bi bi-file-earmark-bar-graph"></i> <span>Reportes</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-seccion="seccion-estadisticas">
+                    <i class="bi bi-graph-up-arrow"></i> <span>Estadísticas</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link" data-seccion="seccion-configuracion">
+                    <i class="bi bi-gear"></i> <span>Configuración</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- ============================================================= -->
+    <!-- CONTENIDO PRINCIPAL -->
+    <!-- ============================================================= -->
+    <main class="main-content flex-grow-1">
+
+        <!-- ===================== FILTROS DINAMICOS ===================== -->
+        <div class="card filtro-card mb-4">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-2">
+                    <i class="bi bi-funnel-fill text-success me-2"></i>
+                    <h6 class="mb-0 fw-semibold">Filtros dinámicos (combinables)</h6>
+                    <button class="btn btn-sm btn-outline-secondary ms-auto" id="btnLimpiarFiltros">
+                        <i class="bi bi-x-circle"></i> Limpiar
+                    </button>
+                </div>
+                <div class="row g-2">
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <label class="form-label small">Fundo</label>
+                        <select class="form-select form-select-sm" id="filtroFundo"><option value="">Todos</option></select>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <label class="form-label small">Variedad</label>
+                        <select class="form-select form-select-sm" id="filtroVariedad"><option value="">Todas</option></select>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <label class="form-label small">Lote</label>
+                        <select class="form-select form-select-sm" id="filtroLote"><option value="">Todos</option></select>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <label class="form-label small">Producto</label>
+                        <select class="form-select form-select-sm" id="filtroProducto"><option value="">Todos</option></select>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <label class="form-label small">Turno</label>
+                        <select class="form-select form-select-sm" id="filtroTurno"><option value="">Todos</option></select>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <label class="form-label small">Condición OT</label>
+                        <select class="form-select form-select-sm" id="filtroCondicion"><option value="">Todas</option></select>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <label class="form-label small">Año</label>
+                        <select class="form-select form-select-sm" id="filtroAnio"><option value="">Todos</option></select>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <label class="form-label small">Mes</label>
+                        <select class="form-select form-select-sm" id="filtroMes">
+                            <option value="">Todos</option>
+                            <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
+                            <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
+                            <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
+                            <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
+                        </select>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <label class="form-label small">Semana</label>
+                        <input type="number" min="1" max="53" class="form-control form-control-sm" id="filtroSemana" placeholder="N° semana">
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <label class="form-label small">Desde</label>
+                        <input type="date" class="form-control form-control-sm" id="filtroFechaInicio">
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <label class="form-label small">Hasta</label>
+                        <input type="date" class="form-control form-control-sm" id="filtroFechaFin">
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2 d-flex align-items-end">
+                        <button class="btn btn-success btn-sm w-100" id="btnAplicarFiltros">
+                            <i class="bi bi-check2"></i> Aplicar filtros
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== SECCION DASHBOARD ===================== -->
+        <section id="seccion-dashboard" class="seccion">
+            <!-- Tarjetas KPI -->
+            <div class="row g-3 mb-4" id="tarjetasKpi">
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="card kpi-card">
+                        <div class="card-body">
+                            <div class="kpi-icon bg-success-subtle text-success"><i class="bi bi-clipboard-check"></i></div>
+                            <div class="kpi-valor" id="kpiTotalAplicaciones">0</div>
+                            <div class="kpi-label">Total Aplicaciones</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="card kpi-card">
+                        <div class="card-body">
+                            <div class="kpi-icon bg-success-subtle text-success"><i class="bi bi-map"></i></div>
+                            <div class="kpi-valor" id="kpiTotalHectareas">0</div>
+                            <div class="kpi-label">Ha. Aplicadas</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="card kpi-card">
+                        <div class="card-body">
+                            <div class="kpi-icon bg-success-subtle text-success"><i class="bi bi-box2"></i></div>
+                            <div class="kpi-valor" id="kpiProductos">0</div>
+                            <div class="kpi-label">Productos Utilizados</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="card kpi-card">
+                        <div class="card-body">
+                            <div class="kpi-icon bg-success-subtle text-success"><i class="bi bi-tree"></i></div>
+                            <div class="kpi-valor" id="kpiFundos">0</div>
+                            <div class="kpi-label">Fundos</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="card kpi-card">
+                        <div class="card-body">
+                            <div class="kpi-icon bg-success-subtle text-success"><i class="bi bi-grid-3x3-gap"></i></div>
+                            <div class="kpi-valor" id="kpiLotes">0</div>
+                            <div class="kpi-label">Lotes</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="card kpi-card">
+                        <div class="card-body">
+                            <div class="kpi-icon bg-success-subtle text-success"><i class="bi bi-calendar-month"></i></div>
+                            <div class="kpi-valor" id="kpiMes">0</div>
+                            <div class="kpi-label">Aplicaciones del Mes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graficos -->
+            <div class="row g-3 mb-4">
+                <div class="col-lg-6">
+                    <div class="card chart-card">
+                        <div class="card-body">
+                            <h6 class="chart-title">Aplicaciones por Mes</h6>
+                            <canvas id="chartPorMes"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card chart-card">
+                        <div class="card-body">
+                            <h6 class="chart-title">Aplicaciones por Fundo</h6>
+                            <canvas id="chartPorFundo"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card chart-card">
+                        <div class="card-body">
+                            <h6 class="chart-title">Aplicaciones por Producto</h6>
+                            <canvas id="chartPorProducto"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card chart-card">
+                        <div class="card-body">
+                            <h6 class="chart-title">Hectáreas por Fundo</h6>
+                            <canvas id="chartHectareasPorFundo"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card chart-card">
+                        <div class="card-body">
+                            <h6 class="chart-title">Aplicaciones por Turno</h6>
+                            <canvas id="chartPorTurno"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card chart-card">
+                        <div class="card-body">
+                            <h6 class="chart-title">Productos más Utilizados</h6>
+                            <canvas id="chartProductosMasUsados"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="card chart-card">
+                        <div class="card-body">
+                            <h6 class="chart-title">Top 10 Lotes con más Aplicaciones</h6>
+                            <canvas id="chartTopLotes"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SECCION APLICACIONES (TABLA) ===================== -->
+        <section id="seccion-aplicaciones" class="seccion d-none">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between mb-3 gap-2">
+                        <h6 class="fw-semibold mb-0"><i class="bi bi-table text-success"></i> Listado de Aplicaciones</h6>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-success btn-sm" id="btnExportarExcel">
+                                <i class="bi bi-file-earmark-excel"></i> Excel
+                            </button>
+                            <button class="btn btn-outline-danger btn-sm" id="btnExportarPdf">
+                                <i class="bi bi-file-earmark-pdf"></i> PDF
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm" id="btnImprimir">
+                                <i class="bi bi-printer"></i> Imprimir
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle" id="tablaAplicaciones">
+                            <thead class="table-light">
+                            <tr>
+                                <th data-campo="fechaAplicacion" class="ordenable">Fecha <i class="bi bi-arrow-down-up"></i></th>
+                                <th data-campo="fundo" class="ordenable">Fundo <i class="bi bi-arrow-down-up"></i></th>
+                                <th data-campo="variedad" class="ordenable">Variedad <i class="bi bi-arrow-down-up"></i></th>
+                                <th data-campo="lote" class="ordenable">Lote <i class="bi bi-arrow-down-up"></i></th>
+                                <th data-campo="numeroAplicacion" class="ordenable">N° Aplicación</th>
+                                <th data-campo="nombreProducto" class="ordenable">Producto</th>
+                                <th data-campo="haAplicadas" class="ordenable">Hectáreas</th>
+                                <th data-campo="turno" class="ordenable">Turno</th>
+                                <th data-campo="ordenTrabajo" class="ordenable">Orden Trabajo</th>
+                                <th data-campo="condicionOt" class="ordenable">Condición</th>
+                            </tr>
+                            </thead>
+                            <tbody id="cuerpoTablaAplicaciones">
+                            <!-- Filas generadas dinamicamente por JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <nav>
+                        <ul class="pagination pagination-sm justify-content-center" id="paginacionTabla"></ul>
+                    </nav>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SECCION PRODUCTOS ===================== -->
+        <section id="seccion-productos" class="seccion d-none">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="fw-semibold mb-3"><i class="bi bi-box-seam text-success"></i> Productos más utilizados</h6>
+                    <canvas id="chartProductosSeccion" height="100"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SECCION REPORTES ===================== -->
+        <section id="seccion-reportes" class="seccion d-none">
+            <div class="card">
+                <div class="card-body text-center py-5">
+                    <i class="bi bi-file-earmark-bar-graph display-4 text-success"></i>
+                    <h5 class="mt-3">Reportes</h5>
+                    <p class="text-muted">Exporta el listado filtrado actual en Excel, PDF o imprímelo directamente.</p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <button class="btn btn-success" id="btnExportarExcel2"><i class="bi bi-file-earmark-excel"></i> Exportar Excel</button>
+                        <button class="btn btn-danger" id="btnExportarPdf2"><i class="bi bi-file-earmark-pdf"></i> Exportar PDF</button>
+                        <button class="btn btn-secondary" id="btnImprimir2"><i class="bi bi-printer"></i> Imprimir</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SECCION ESTADISTICAS ===================== -->
+        <section id="seccion-estadisticas" class="seccion d-none">
+            <div class="row g-3">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card stat-card"><div class="card-body">
+                        <div class="stat-label">Promedio de hectáreas aplicadas</div>
+                        <div class="stat-valor" id="statPromedioHa">-</div>
+                    </div></div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card stat-card"><div class="card-body">
+                        <div class="stat-label">Producto más utilizado</div>
+                        <div class="stat-valor" id="statProductoTop">-</div>
+                    </div></div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card stat-card"><div class="card-body">
+                        <div class="stat-label">Fundo con más aplicaciones</div>
+                        <div class="stat-valor" id="statFundoTop">-</div>
+                    </div></div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card stat-card"><div class="card-body">
+                        <div class="stat-label">Lote con más aplicaciones</div>
+                        <div class="stat-valor" id="statLoteTop">-</div>
+                    </div></div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card stat-card"><div class="card-body">
+                        <div class="stat-label">Promedio por día</div>
+                        <div class="stat-valor" id="statPromedioDia">-</div>
+                    </div></div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card stat-card"><div class="card-body">
+                        <div class="stat-label">Promedio por semana</div>
+                        <div class="stat-valor" id="statPromedioSemana">-</div>
+                    </div></div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card stat-card"><div class="card-body">
+                        <div class="stat-label">Promedio por mes</div>
+                        <div class="stat-valor" id="statPromedioMes">-</div>
+                    </div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SECCION CONFIGURACION ===================== -->
+        <section id="seccion-configuracion" class="seccion d-none">
+            <div class="card">
+                <div class="card-body">
+                    <h6 class="fw-semibold mb-3"><i class="bi bi-gear text-success"></i> Configuración</h6>
+                    <p class="text-muted mb-1">Conexión a base de datos configurada en:</p>
+                    <code>src/main/resources/application.properties</code>
+                    <p class="text-muted mt-3 mb-0">Endpoint base del API REST:</p>
+                    <code>/api/aplicaciones</code>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- ============================================================= -->
+<!-- MODAL DE DETALLE -->
+<!-- ============================================================= -->
+<div class="modal fade" id="modalDetalle" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title"><i class="bi bi-file-earmark-text"></i> Detalle de la Aplicación</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3" id="contenidoModalDetalle">
+                    <!-- Generado dinamicamente por JS -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast de notificaciones -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="toastGeneral" class="toast align-items-center text-white bg-success border-0" role="alert">
+        <div class="d-flex">
+            <div class="toast-body" id="toastMensaje">Operación realizada correctamente.</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+<!-- Scripts propios -->
+<script src="js/api.js"></script>
+<script src="js/filters.js"></script>
+<script src="js/table.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

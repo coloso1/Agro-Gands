@@ -1,0 +1,173 @@
+/* =========================================================
+   PALETA: Verde / Blanco / Gris claro (estilo tipo Power BI)
+   ========================================================= */
+:root {
+    --verde-principal: #1E7A3E;
+    --verde-oscuro: #145C2C;
+    --verde-claro: #E6F4EA;
+    --gris-fondo: #F4F6F8;
+    --gris-borde: #E3E6EA;
+    --texto-principal: #223022;
+}
+
+body {
+    background-color: var(--gris-fondo);
+    color: var(--texto-principal);
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* ================= NAVBAR ================= */
+.top-navbar {
+    background-color: var(--verde-principal);
+    color: #fff;
+    padding: 0.6rem 1rem;
+    z-index: 1030;
+}
+.top-navbar .navbar-brand {
+    color: #fff;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    width: 240px;
+    min-width: 240px;
+    background-color: #ffffff;
+    border-right: 1px solid var(--gris-borde);
+    min-height: calc(100vh - 56px);
+    padding-top: 1rem;
+    transition: margin-left 0.2s ease;
+}
+.sidebar .nav-link {
+    color: #495057;
+    padding: 0.65rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.92rem;
+    border-left: 3px solid transparent;
+}
+.sidebar .nav-link i {
+    font-size: 1.05rem;
+    color: var(--verde-principal);
+}
+.sidebar .nav-link:hover {
+    background-color: var(--verde-claro);
+}
+.sidebar .nav-link.active {
+    background-color: var(--verde-claro);
+    border-left: 3px solid var(--verde-principal);
+    font-weight: 600;
+    color: var(--verde-oscuro);
+}
+
+@media (max-width: 991.98px) {
+    .sidebar {
+        position: fixed;
+        top: 56px;
+        left: 0;
+        height: 100%;
+        margin-left: -240px;
+        z-index: 1020;
+    }
+    .sidebar.mostrar {
+        margin-left: 0;
+        box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+    }
+}
+
+/* ================= CONTENIDO PRINCIPAL ================= */
+.main-content {
+    padding: 1.25rem;
+    width: 100%;
+}
+
+/* ================= TARJETAS KPI ================= */
+.kpi-card {
+    border: 1px solid var(--gris-borde);
+    border-radius: 12px;
+    height: 100%;
+}
+.kpi-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+.kpi-valor {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--verde-oscuro);
+}
+.kpi-label {
+    font-size: 0.78rem;
+    color: #6c757d;
+}
+
+/* ================= FILTROS ================= */
+.filtro-card {
+    border: 1px solid var(--gris-borde);
+    border-radius: 12px;
+}
+
+/* ================= GRAFICOS ================= */
+.chart-card {
+    border: 1px solid var(--gris-borde);
+    border-radius: 12px;
+}
+.chart-title {
+    font-weight: 600;
+    color: var(--verde-oscuro);
+    margin-bottom: 0.75rem;
+}
+.chart-card canvas {
+    max-height: 280px;
+}
+
+/* ================= ESTADISTICAS ================= */
+.stat-card {
+    border: 1px solid var(--gris-borde);
+    border-radius: 12px;
+}
+.stat-label {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+.stat-valor {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--verde-oscuro);
+}
+
+/* ================= TABLA ================= */
+#tablaAplicaciones thead th {
+    font-size: 0.8rem;
+    color: #495057;
+    cursor: pointer;
+    white-space: nowrap;
+}
+#tablaAplicaciones tbody tr {
+    cursor: pointer;
+    font-size: 0.88rem;
+}
+#tablaAplicaciones tbody tr:hover {
+    background-color: var(--verde-claro);
+}
+.badge-condicion-ejecutada {
+    background-color: var(--verde-principal);
+}
+.badge-condicion-pendiente {
+    background-color: #E0A800;
+}
+
+/* ================= UTILIDADES ================= */
+.seccion {
+    animation: fadeIn 0.25s ease;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
